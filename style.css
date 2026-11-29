@@ -138,3 +138,15 @@ li { margin: 5px 0; }
   .hero h1 { max-width: none; }
   .window.tilt { transform: none; }
 }
+
+/* wide screens: use more of the width and keep the hero balanced */
+@media (min-width: 1500px) {
+  .wrap { max-width: 1360px; padding-left: 40px; padding-right: 40px; }
+  .hero { gap: 72px; }
+  .hero h1 { font-size: 76px; }
+  .hero .lede { font-size: 19.5px; max-width: 40ch; }
+  .step { gap: 64px; }
+}
+.shot-bleed.hero-shot { margin-right: 0; }
+.hero { position: relative; }
+.hero::before { content: ''; position: absolute; left: -12%; top: 10%; width: 60%; height: 80%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 138, 61, 0.16), transparent); filter: blur(40px); z-index: -1; pointer-events: none; }
