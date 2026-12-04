@@ -8,9 +8,9 @@
   --ink: #eef1ff;
   --ink-2: #b5bce0;
   --ink-3: #7b84ad;
-  --orange: #ff8a3d;
-  --pink: #e2557a;
-  --blue: #3d7bff;
+  --orange: #ff8a4a;
+  --pink: #ff3d5a;
+  --blue: #7a6cf0;
   --display: 'Bricolage', 'Segoe UI', system-ui, sans-serif;
   --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
 }
@@ -160,3 +160,5 @@ li { margin: 5px 0; }
 .shot-bleed.hero-shot { margin-right: 0; }
 .hero { position: relative; }
 .hero::before { content: ''; position: absolute; left: -22%; top: -6%; width: 80%; height: 110%; background: radial-gradient(closest-side, rgba(255, 138, 61, 0.13) 0%, rgba(255, 138, 61, 0.1118) 12%, rgba(255, 138, 61, 0.091) 24%, rgba(255, 138, 61, 0.0689) 36%, rgba(255, 138, 61, 0.0481) 48%, rgba(255, 138, 61, 0.0299) 60%, rgba(255, 138, 61, 0.0156) 72%, rgba(255, 138, 61, 0.0059) 84%, rgba(255, 138, 61, 0.0) 100%); z-index: -1; pointer-events: none; }
+
+.hero h1.tagline { max-width: none; font-size: clamp(36px, 4.2vw, 56px); }
