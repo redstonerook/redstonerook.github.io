@@ -26,13 +26,13 @@
   <div class="spin" aria-hidden="true"></div>
   <h1>Your download is starting</h1>
   <p>Creator Autopilot for Windows 10 and 11. Once it finishes downloading, open the installer to begin your free 3-day trial.</p>
-  <p class="manual">Didn't start? <a class="again" id="dl" href="https://github.com/redstonerook/creator-autopilot/releases/latest/download/Creator-Autopilot-Setup-2.12.1.exe">Click here to download</a>.</p>
+  <p class="manual">Didn't start? <a class="again" id="dl" href="https://github.com/redstonerook/creator-autopilot/releases/latest">Click here to download</a>.</p>
   <p class="home"><a href="../index.html">← Back to Creator Autopilot</a></p>
 </main>
 <script>
 (function () {
   var repo = 'redstonerook/creator-autopilot';
-  var fallback = 'https://github.com/' + repo + '/releases/latest/download/Creator-Autopilot-Setup-2.12.1.exe';
+  var fallback = 'https://github.com/' + repo + '/releases/latest';
   var link = document.getElementById('dl');
   function start(url) { if (link) link.href = url; window.location.href = url; }
   try {
