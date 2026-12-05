@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <header class="site-head wrap">
@@ -154,6 +154,26 @@
   </section>
 </main>
 
+<div class="cap-pop" id="capPop" role="dialog" aria-modal="true" aria-labelledby="capPopTitle" aria-hidden="true">
+  <div class="cap-pop__scrim" data-close></div>
+  <div class="cap-pop__card">
+    <div class="cap-pop__glow" aria-hidden="true"></div>
+    <button class="cap-pop__x" data-close aria-label="Close">&times;</button>
+    <img class="cap-logo" src="assets/logo.svg" alt="">
+    <h3 id="capPopTitle">Start creating — free for 3&nbsp;days</h3>
+    <p class="cap-sub">Everything unlocked, no card needed. Join the list to lock in the <strong>Founder price</strong> when we launch.</p>
+    <a class="btn-primary" href="download/" data-close>Download the free trial</a>
+    <div class="cap-pop__or">or</div>
+    <form class="cap-form" id="capForm" action="https://app.kit.com/forms/ab2c90a5e0/subscriptions" method="post" target="cap_kit_iframe">
+      <input type="email" name="email_address" placeholder="you@email.com" required aria-label="Email address">
+      <button type="submit">Notify me</button>
+    </form>
+    <p class="cap-pop__fine">Be first in line for the Founder discount. No spam — unsubscribe anytime.</p>
+    <p class="cap-pop__done">🎉 You're on the list! We'll email you the moment it launches.</p>
+  </div>
+  <iframe name="cap_kit_iframe" title="Subscribe" aria-hidden="true" tabindex="-1" style="display:none"></iframe>
+</div>
+
 <footer class="site-foot wrap">
   <nav aria-label="Footer"><a href="index.html">Home</a><a href="#pricing">Pricing</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; refunds</a><a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a><a href="https://policies.google.com/privacy">Google Privacy Policy</a></nav>
   <div>Creator Autopilot is an independent app. It is not made, endorsed or sponsored by YouTube or Google. Screenshots show the app's demo channel. Contact: <a href="mailto:redstonerook@gmail.com">redstonerook@gmail.com</a></div>
@@ -167,6 +187,25 @@
     entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
   els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+<script>
+(function () {
+  var pop = document.getElementById('capPop');
+  if (!pop) return;
+  var SEEN = 'cap_pop_seen_v1';
+  function open() { pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); try { localStorage.setItem(SEEN, '1'); } catch (e) {} }
+  function close() { pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); }
+  var seen = false; try { seen = !!localStorage.getItem(SEEN); } catch (e) {}
+  if (!seen) {
+    var t = setTimeout(open, 12000);
+    document.addEventListener('mouseout', function (e) { if (e.clientY <= 0) { clearTimeout(t); open(); } });
+  }
+  pop.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  var form = document.getElementById('capForm');
+  // the form posts natively to Kit via the hidden iframe; reflect success in the UI
+  if (form) form.addEventListener('submit', function () { setTimeout(function () { pop.classList.add('done'); }, 250); });
 })();
 </script>
 </body>
