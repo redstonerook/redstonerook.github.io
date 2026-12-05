@@ -204,8 +204,21 @@
   pop.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   var form = document.getElementById('capForm');
-  // the form posts natively to Kit via the hidden iframe; reflect success in the UI
-  if (form) form.addEventListener('submit', function () { setTimeout(function () { pop.classList.add('done'); }, 250); });
+  if (form) form.addEventListener('submit', function (e) {
+    if (!window.fetch) return; /* no fetch: let the native post to the hidden iframe proceed */
+    e.preventDefault();
+    var email = (form.email_address.value || '').trim();
+    if (!email) return;
+    var btn = form.querySelector('button');
+    if (btn) { btn.disabled = true; btn.textContent = '…'; }
+    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: 'email_address=' + encodeURIComponent(email) })
+      .then(function (r) { if (!r.ok) throw 0; pop.classList.add('done'); })
+      .catch(function () {
+        if (btn) { btn.disabled = false; btn.textContent = 'Notify me'; }
+        var fine = pop.querySelector('.cap-pop__fine');
+        if (fine) { fine.textContent = "That didn't go through — email redstonerook@gmail.com and we'll add you."; fine.style.color = '#ff9a8a'; }
+      });
+  });
 })();
 </script>
 </body>
