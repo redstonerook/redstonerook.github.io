@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Downloading Creator Autopilot…</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../style.css?v=8">
+<style>
+  .dl { min-height: 72vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px; padding: 40px 24px; }
+  .dl img.logo { width: 72px; height: 72px; }
+  .dl h1 { font: 700 34px/1.1 var(--display); letter-spacing: -0.02em; margin: 4px 0 0; }
+  .dl p { color: var(--ink-2); max-width: 460px; margin: 0; }
+  .dl .spin { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--orange); animation: sp 0.8s linear infinite; margin: 6px 0; }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  .dl .manual { font-size: 14px; color: var(--ink-3); }
+  .dl a.again { color: var(--orange); font-weight: 600; }
+  .dl .home { margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) { .dl .spin { animation: none; } }
+</style>
+</head>
+<body>
+<main class="wrap dl">
+  <img class="logo" src="../assets/logo.svg" alt="">
+  <div class="spin" aria-hidden="true"></div>
+  <h1>Your download is starting</h1>
+  <p>Creator Autopilot for Windows 10 and 11. Once it finishes downloading, open the installer to begin your free 3-day trial.</p>
+  <p class="manual">Didn't start? <a class="again" id="dl" href="https://github.com/redstonerook/creator-autopilot/releases/latest/download/Creator-Autopilot-Setup-2.12.1.exe">Click here to download</a>.</p>
+  <p class="home"><a href="../index.html">← Back to Creator Autopilot</a></p>
+</main>
+<script>
+(function () {
+  var repo = 'redstonerook/creator-autopilot';
+  var fallback = 'https://github.com/' + repo + '/releases/latest/download/Creator-Autopilot-Setup-2.12.1.exe';
+  var link = document.getElementById('dl');
+  function start(url) { if (link) link.href = url; window.location.href = url; }
+  try {
+    fetch('https://api.github.com/repos/' + repo + '/releases/latest', { headers: { 'Accept': 'application/vnd.github+json' } })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (d) {
+        var exe = (d.assets || []).filter(function (a) { return /\.exe$/i.test(a.name); })[0];
+        start(exe ? exe.browser_download_url : fallback);
+      })
+      .catch(function () { start(fallback); });
+  } catch (e) { start(fallback); }
+})();
+</script>
+</body>
+</html>
