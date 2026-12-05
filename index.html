@@ -212,7 +212,8 @@
     var btn = form.querySelector('button');
     if (btn) { btn.disabled = true; btn.textContent = '…'; }
     fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: 'email_address=' + encodeURIComponent(email) })
-      .then(function (r) { if (!r.ok) throw 0; pop.classList.add('done'); })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { if (!j || j.errors || !j.status || j.status === 'failed') throw 0; pop.classList.add('done'); })
       .catch(function () {
         if (btn) { btn.disabled = false; btn.textContent = 'Notify me'; }
         var fine = pop.querySelector('.cap-pop__fine');
