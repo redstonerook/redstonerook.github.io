@@ -187,3 +187,73 @@ li { margin: 5px 0; }
 .faq-item[open] summary::after { transform: rotate(45deg); }
 .faq-item p { margin: 0 0 16px; color: var(--ink-2); }
 @media (max-width: 880px) { .pricing { grid-template-columns: 1fr; } }
+
+/* ============ motion layer (v9) ============ */
+
+/* scroll reveals — only when JS is on, so content never hides without it */
+.js .anim { opacity: 0; transform: translateY(22px); transition: opacity .65s cubic-bezier(.22,.7,.2,1), transform .65s cubic-bezier(.22,.7,.2,1); will-change: opacity, transform; }
+.js .anim.in { opacity: 1; transform: none; }
+.charge > .anim:nth-child(2) { transition-delay: .07s; }
+.charge > .anim:nth-child(3) { transition-delay: .14s; }
+.charge > .anim:nth-child(4) { transition-delay: .21s; }
+.pricing > .anim:nth-child(2) { transition-delay: .08s; }
+.pricing > .anim:nth-child(3) { transition-delay: .16s; }
+
+/* hero entrance (on load) */
+@keyframes heroUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero .tagline { animation: heroUp .7s both; }
+.hero .lede { animation: heroUp .7s .08s both; }
+.hero .cta-row { animation: heroUp .7s .16s both; }
+.hero .note { animation: heroUp .7s .24s both; }
+.hero .hero-shot { animation: heroUp .8s .12s both; }
+
+/* animated gradient headline */
+.hero h1.tagline { background: linear-gradient(100deg, var(--orange), var(--pink) 38%, var(--blue) 70%, var(--orange) 100%); background-size: 240% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .tagline { animation: heroUp .7s both, flow 9s linear .7s infinite; }
+@keyframes flow { to { background-position: 240% center; } }
+
+/* breathing glow + floating app window */
+.hero-glow { animation: glowPulse 7s ease-in-out infinite; }
+@keyframes glowPulse { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+@media (min-width: 721px) {
+  .window.tilt { animation: floaty 6.5s ease-in-out infinite; }
+  @keyframes floaty {
+    0%, 100% { transform: rotateY(-14deg) rotateX(5deg) rotateZ(.6deg) translateY(0); }
+    50% { transform: rotateY(-14deg) rotateX(5deg) rotateZ(.6deg) translateY(-12px); }
+  }
+}
+
+/* primary button: hover shimmer sweep */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ''; position: absolute; top: 0; left: -75%; width: 45%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.5), transparent); transform: skewX(-20deg); pointer-events: none; }
+.btn-primary:hover::after { animation: sweep .75s ease; }
+@keyframes sweep { from { left: -75%; } to { left: 160%; } }
+
+/* card hover lifts */
+.price-card { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease; }
+.price-card:hover { transform: translateY(-6px); border-color: color-mix(in srgb, var(--orange) 45%, var(--line)); box-shadow: 0 22px 54px -26px rgba(0,0,0,.75); }
+.charge > div { transition: transform .28s ease; }
+.charge > div:hover { transform: translateY(-5px); }
+.step .window { transition: transform .35s ease, box-shadow .35s ease; }
+.step .window:hover { transform: translateY(-5px) scale(1.012); }
+
+/* best plan: gentle pulsing highlight to pull the eye */
+.price-card.best { animation: bestGlow 3.6s ease-in-out infinite; }
+@keyframes bestGlow {
+  0%, 100% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pink) 35%, var(--line)), 0 14px 46px -20px rgba(255,61,90,.4); }
+  50% { box-shadow: 0 0 0 1px color-mix(in srgb, var(--pink) 60%, var(--line)), 0 18px 58px -16px rgba(255,61,90,.68); }
+}
+
+/* animated underline on nav links */
+.site-head nav a { position: relative; }
+.site-head nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -4px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--orange), var(--pink)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.site-head nav a:hover::after { transform: scaleX(1); }
+
+/* respect reduced motion: show everything, drop continuous & entrance motion */
+@media (prefers-reduced-motion: reduce) {
+  .js .anim { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero .tagline, .hero .lede, .hero .cta-row, .hero .note, .hero .hero-shot,
+  .hero-glow, .window.tilt, .price-card.best { animation: none !important; opacity: 1 !important; }
+  .window.tilt { transform: rotateY(-14deg) rotateX(5deg) rotateZ(.6deg); }
+  .btn-primary:hover::after { animation: none; }
+}
