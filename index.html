@@ -164,7 +164,7 @@
     <p class="cap-sub">Everything unlocked, no card needed. Join the list to lock in the <strong>Founder price</strong> when we launch.</p>
     <a class="btn-primary" href="download/" data-close>Download the free trial</a>
     <div class="cap-pop__or">or</div>
-    <form class="cap-form" id="capForm" action="https://app.kit.com/forms/ab2c90a5e0/subscriptions" method="post" target="cap_kit_iframe">
+    <form class="cap-form" id="capForm" action="https://app.kit.com/forms/10289884/subscriptions" method="post" target="cap_kit_iframe">
       <input type="email" name="email_address" placeholder="you@email.com" required aria-label="Email address">
       <button type="submit">Notify me</button>
     </form>
@@ -213,7 +213,7 @@
     if (btn) { btn.disabled = true; btn.textContent = '…'; }
     fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: 'email_address=' + encodeURIComponent(email) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (j) { if (!j || j.errors || !j.status || j.status === 'failed') throw 0; pop.classList.add('done'); })
+      .then(function (j) { if (!j || j.errors || j.status === 'failed') throw 0; pop.classList.add('done'); })
       .catch(function () {
         if (btn) { btn.disabled = false; btn.textContent = 'Notify me'; }
         var fine = pop.querySelector('.cap-pop__fine');
