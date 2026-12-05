@@ -194,12 +194,14 @@
   var pop = document.getElementById('capPop');
   if (!pop) return;
   var SEEN = 'cap_pop_seen_v1';
-  function open() { pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); try { localStorage.setItem(SEEN, '1'); } catch (e) {} }
-  function close() { pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); }
-  var seen = false; try { seen = !!localStorage.getItem(SEEN); } catch (e) {}
-  if (!seen) {
-    var t = setTimeout(open, 12000);
-    document.addEventListener('mouseout', function (e) { if (e.clientY <= 0) { clearTimeout(t); open(); } });
+  var shown = false; try { shown = !!localStorage.getItem(SEEN); } catch (e) {}
+  var t; function onExit(e) { if (e.clientY <= 0) open(); }
+  function dismiss() { clearTimeout(t); document.removeEventListener('mouseout', onExit); }
+  function open() { if (shown) return; shown = true; dismiss(); try { localStorage.setItem(SEEN, '1'); } catch (e) {} pop.classList.add('open'); pop.setAttribute('aria-hidden', 'false'); }
+  function close() { pop.classList.remove('open'); pop.setAttribute('aria-hidden', 'true'); dismiss(); }
+  if (!shown) {
+    t = setTimeout(open, 12000);
+    document.addEventListener('mouseout', onExit);
   }
   pop.addEventListener('click', function (e) { if (e.target.hasAttribute('data-close')) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
