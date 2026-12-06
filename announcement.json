@@ -1,5 +1,5 @@
 {
-  "enabled": false,
-  "message": "",
-  "link": ""
+  "enabled": true,
+  "message": "👋 Welcome to Creator Autopilot — thanks for trying it! This is a test banner; you can turn these off any time in Settings → Appearance.",
+  "link": "https://creatorautopilot.app"
 }
