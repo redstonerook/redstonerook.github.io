@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="style.css?v=8"><title>Privacy policy · Creator Autopilot</title></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="assets/favicon.png" type="image/png"><link rel="stylesheet" href="style.css?v=8"><title>Privacy policy · Creator Autopilot</title><meta name="description" content="What Creator Autopilot accesses on your YouTube channel, what stays on your computer, what the AI services are sent, and how to remove it all."><link rel="canonical" href="https://creatorautopilot.app/privacy.html"><meta property="og:type" content="website"><meta property="og:site_name" content="Creator Autopilot"><meta property="og:title" content="Privacy policy · Creator Autopilot"><meta property="og:description" content="What Creator Autopilot accesses on your YouTube channel, what stays on your computer, what the AI services are sent, and how to remove it all."><meta property="og:url" content="https://creatorautopilot.app/privacy.html"><meta property="og:image" content="https://creatorautopilot.app/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy policy · Creator Autopilot"><meta name="twitter:description" content="What Creator Autopilot accesses on your YouTube channel, what stays on your computer, what the AI services are sent, and how to remove it all."><meta name="twitter:image" content="https://creatorautopilot.app/assets/og.png"></head><body>
 <header class="site-head wrap">
   <img src="assets/logo.svg" alt="" width="34" height="34">
   <a class="name" href="index.html">Creator Autopilot</a>
@@ -6,11 +6,11 @@
 </header>
 <main class="wrap prose">
 <h1 class="page-title">Privacy policy</h1>
-<p class="muted">Last updated: December 4, 2026</p>
+<p class="muted">Last updated: December 20, 2026</p>
 <p>This policy explains what Creator Autopilot ("the app") accesses, how it uses and stores that information, and how you can remove it. The app is an independent Windows desktop app. It runs only on your computer, has no servers, and does not send your data to its developer.</p>
 
 <h2>The app uses YouTube API Services</h2>
-<p>The app uses the YouTube API Services (YouTube Data API and YouTube Analytics API). By using the app, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> (<a href="http://www.google.com/policies/privacy">www.google.com/policies/privacy</a>).</p>
+<p>The app uses the YouTube API Services (YouTube Data API, YouTube Analytics API and, if you switch it on, the YouTube Reporting API). By using the app, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Google's handling of your data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> (<a href="http://www.google.com/policies/privacy">www.google.com/policies/privacy</a>).</p>
 
 <h2>What the app accesses</h2>
 <p>When you sign in with Google, you choose which permissions to grant. The app asks only for what its features need:</p>
@@ -19,8 +19,9 @@
 <tr><td>View your YouTube account (youtube.readonly)</td><td>Reads your channel's name, picture, subscriber/view/video counts, your list of videos and their statistics, and your playlists, to show the dashboard and research pages.</td></tr>
 <tr><td>View YouTube Analytics reports (yt-analytics.readonly)</td><td>Reads views, watch time, average view duration, audience retention and traffic sources for your channel and videos.</td></tr>
 <tr><td>View monetary YouTube Analytics reports (yt-analytics-monetary.readonly)</td><td>Reads estimated revenue, to show earnings on the dashboard.</td></tr>
+<tr><td>View YouTube Analytics reports (yt-analytics.readonly), used a second way</td><td>Only if you switch on thumbnail click-through: the app also asks the YouTube Reporting API for the daily report of how often each video's thumbnail was shown and how often it was clicked. This uses the same permission as above and no extra one. You switch it on by enabling the YouTube Reporting API in your own Google Cloud project; until you do, the app does not use it.</td></tr>
 <tr><td>Upload videos (youtube.upload)</td><td>Only if you turn on direct upload: uploads the videos you scheduled to your own channel, as private with the publish time you chose.</td></tr>
-<tr><td>Manage your YouTube account (youtube.force-ssl)</td><td>Only if you turn on direct upload: adds a captions file and custom thumbnail to videos you uploaded with the app, adds them to the playlist you chose, and creates a playlist when you ask it to. The app never deletes videos and never edits anything you didn't ask it to.</td></tr>
+<tr><td>Manage your YouTube account (youtube.force-ssl)</td><td>Adds a captions file and custom thumbnail to videos you uploaded with the app, adds them to the playlist you chose, and creates a playlist when you ask it to. It also <strong>writes comments on your channel in your name</strong>, in two places and only when you press the button yourself: the first comment under a video you schedule, if you asked for one, and a reply to a viewer's comment from the "Reply to viewers" list. The app never posts a comment or a reply on its own, never deletes videos or comments, and never edits anything you didn't ask it to.</td></tr>
 </table>
 <p>The app also uses public YouTube data (search results, public video and channel statistics) for topic research and competitor tracking.</p>
 
@@ -38,21 +39,23 @@
 <li>Everything is stored only on your computer, in the app's data folder (<code>%APPDATA%\Creator Autopilot</code>).</li>
 <li>Your Google sign-in tokens and any AI service keys you enter are encrypted with Windows Data Protection (DPAPI), so only your Windows account can read them.</li>
 <li>Channel statistics are refreshed from YouTube whenever you sync, and research results are kept so you can come back to them. You can delete saved searches, competitors, ideas and projects in the app at any time.</li>
+<li>In line with YouTube's API terms, information the app has taken from YouTube and not refreshed within 30 days is deleted automatically the next time the app starts. Your own work — your scripts, the videos you made, ideas you saved, your schedule and replies you sent — is never removed by this, and neither is your channel's record of its own subscriber and view counts over time.</li>
 </ul>
 
 <h2>Sharing</h2>
 <p>The app does not sell, rent or share your YouTube data, does not show ads, and does not send your data to its developer or any analytics service. Your YouTube data is used only to provide the features described above, in line with the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including its Limited Use requirements.</p>
 <p>When you use the AI features, the app sends only the text needed for that task to the AI service you set up, using your own API key:</p>
 <ul>
-<li><strong>Google Gemini API</strong>: topic names and the titles and statistics of public research videos (to explain why they work and suggest an angle), your idea and script text (to write scripts, titles and descriptions, and to fact-check the script against web sources), scene descriptions (to generate video clips), and the text of recent public comments on your videos (to find viewer questions, requests and possible mistakes).</li>
+<li><strong>Google Gemini API</strong>: topic names and the titles and statistics of public research videos (to explain why they work and suggest an angle), your idea and script text (to write scripts, titles and descriptions, and to fact-check the script against web sources), scene descriptions (to generate video clips), the text of recent public comments on your videos (to find viewer questions, requests and possible mistakes), and — only when you press &ldquo;Suggest a reply&rdquo; &mdash; one viewer&rsquo;s comment together with the video&rsquo;s title and your channel&rsquo;s name, so a draft reply can be written for you to edit.</li>
 <li><strong>ElevenLabs</strong>: the narration text of your script (to make the voiceover) and a short description of the music you want.</li>
 <li><strong>Kling</strong> (only if you choose it): scene descriptions, to generate video clips.</li>
 </ul>
 <p>These services handle that text under their own privacy policies. The app does not send them your analytics, revenue, sign-in tokens, or any channel data beyond what is listed above.</p>
+<p>Separately from the services above, the app itself asks two addresses for information, and sends nothing about you or your channel to either: GitHub, for new versions of the app and their release notes, and this website, for the notice shown at the top of the app and the link to our Discord. As with loading any web page, the server you contact can see your internet (IP) address.</p>
 
 <h2>Removing your data and revoking access</h2>
 <ul>
-<li><strong>In the app:</strong> Google connection → Sign out removes the channel's sign-in tokens and deletes that channel's stored data, research, projects and schedule from your computer.</li>
+<li><strong>In the app:</strong> Google connection → Sign out removes that channel's sign-in tokens, so the app can no longer reach your channel. The videos you have made are deliberately <em>kept</em> on your computer, along with that channel's settings, so that signing the same channel back in does not lose your work. To delete them as well, use "Remove all my data" below, or delete the app's data folder by hand.</li>
 <li><strong>Revoke access at Google:</strong> in addition to the app's own deletion, you can revoke the app's access to your data at any time on the Google security settings page: <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>. After that, the app can no longer read or change anything on your channel.</li>
 <li><strong>Remove everything in one step:</strong> Settings &amp; health → Backup &amp; data → Remove all my data. This cancels your Google sign-ins on Google's side, deletes every saved key, and deletes all the app's data on your computer, then restarts the app fresh.</li>
 <li><strong>Or by hand:</strong> uninstall the app, then delete the folder <code>%APPDATA%\Creator Autopilot</code> (older installs may instead have a folder named <code>%APPDATA%\AI YouTube Studio</code>).</li>
